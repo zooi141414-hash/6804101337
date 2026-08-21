@@ -4,10 +4,10 @@
       <q-input
         filled
         v-model="name"
-        label="Your name *"
+        label="Your name (ชื่อ-สกุล) *"
         hint="Name and surname"
       />
-      <q-input filled type="number" v-model="age" label="Your age *" />
+      <q-input filled type="number" v-model="age" label="Your age (อายุ) *" />
 
       <!-- เพิ่ม v-model="accept" ตรงนี้ -->
       <q-toggle v-model="accept" label="I accept the license and terms" />
