@@ -26,10 +26,32 @@
   </q-page>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref } from "vue";
+import { useQuasar } from "quasar";
 
-const name = ref<string | null>(null);
-const age = ref<number | null>(null);
-const accept = ref<boolean>(false);
+const $q = useQuasar();
+const name = ref("");
+const age = ref(null);
+const accept = ref(false);
+
+function onSubmit() {
+  if (accept.value !== true) {
+    $q.notify({
+      type: "negative",
+      message: "You need to accept the license and terms first"
+    });
+  } else {
+    $q.notify({
+      type: "positive",
+      message: "Submitted successfully"
+    });
+  }
+}
+
+function onReset() {
+  name.value = "";
+  age.value = null;
+  accept.value = false;
+}
 </script>
